@@ -1,7 +1,8 @@
 # blog-app-service-federated-identity
 
-Terraform sample for the blog post on federated credentials for App Service. A
-Linux App Service uses a user-assigned managed identity to impersonate a
+Terraform sample for the blog post [Federated Credentials for Passwordless
+App Service Authentication](https://milkyware.github.io/app-service-federated-credentials/).
+A Linux App Service uses a user-assigned managed identity to impersonate a
 multi-tenant Microsoft Entra application registration, so it can call Microsoft
 Graph with an application permission and no client secret.
 
