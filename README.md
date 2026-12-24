@@ -24,6 +24,7 @@ Graph with an application permission and no client secret.
 ```bash
 az login
 az account set --subscription "<subscription id>"
+cd terraform
 terraform init
 terraform apply
 ```
@@ -31,11 +32,11 @@ terraform apply
 The App Service receives `IDENTITY_CLIENT_ID`, `APP_CLIENT_ID` and
 `TARGET_TENANT_ID` as app settings; `TARGET_TENANT_ID` defaults to the home
 tenant. The providers resolve to `azuread` 3.10.x and `azurerm` 5.16.x from the
-constraints in `versions.tf`.
+constraints in `terraform/versions.tf`.
 
 ## Verify
 
-Open an SSH session in the App Service:
+From the `terraform` directory, open an SSH session in the App Service:
 
 ```bash
 az webapp ssh --resource-group "$(terraform output -raw resource_group_name)" \
