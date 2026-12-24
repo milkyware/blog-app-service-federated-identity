@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and adjust as needed.
+prefix = "fedapp"
+location = "uksouth"
+
+# Set to a second tenant's ID to consent there; leave empty to stay in the home tenant.
+target_tenant_id = ""
