@@ -3,6 +3,8 @@
 
 Run inside an App Service SSH session. Requires the app settings
 IDENTITY_CLIENT_ID, APP_CLIENT_ID and TARGET_TENANT_ID.
+
+Pass a tenant ID as the first argument to test a tenant other than TARGET_TENANT_ID.
 """
 
 import base64
@@ -117,7 +119,9 @@ home_tenant = claims.get("tid")
 if not home_tenant:
     fail(f"Could not read the tenant from the identity token: {json.dumps(claims)}")
 
-target_tenant = os.environ["TARGET_TENANT_ID"]
+target_tenant = sys.argv[1] if len(sys.argv) > 1 else os.environ["TARGET_TENANT_ID"]
+if target_tenant == home_tenant:
+    print("3. Target tenant matches the home tenant; set TARGET_TENANT_ID or pass a tenant ID to test another tenant")
 query_tenant(2, "Home tenant", home_tenant, identity_token)
 if target_tenant != home_tenant:
     query_tenant(3, "Target tenant", target_tenant, identity_token)

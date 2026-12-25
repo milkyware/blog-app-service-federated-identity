@@ -50,6 +50,12 @@ curl -fsSL https://raw.githubusercontent.com/milkyware/blog-app-service-federate
 python3 verify.py
 ```
 
+To test a tenant other than the configured `TARGET_TENANT_ID`, pass its ID as an argument:
+
+```bash
+python3 verify.py <tenant-id>
+```
+
 The script requests a managed identity token for `api://AzureADTokenExchange`,
 exchanges it for a Microsoft Graph token in the home tenant and, when
 `TARGET_TENANT_ID` names another tenant, in that tenant too. Each run prints the
