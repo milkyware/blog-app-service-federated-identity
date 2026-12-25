@@ -81,7 +81,7 @@ def query_tenant(step, label, tenant_id, identity_token):
     print(f"   scopes: {describe_scopes(decode_claims(graph_token))}")
     print("   Calling Microsoft Graph /users")
     users_request = urllib.request.Request(
-        "https://graph.microsoft.com/v1.0/users?$top=3&$select=displayName,userPrincipalName",
+        "https://graph.microsoft.com/v1.0/users?$select=displayName,userPrincipalName",
         headers={"Authorization": f"Bearer {graph_token}"},
     )
     try:
@@ -120,8 +120,8 @@ if not home_tenant:
     fail(f"Could not read the tenant from the identity token: {json.dumps(claims)}")
 
 target_tenant = sys.argv[1] if len(sys.argv) > 1 else os.environ["TARGET_TENANT_ID"]
-if target_tenant == home_tenant:
-    print("3. Target tenant matches the home tenant; set TARGET_TENANT_ID or pass a tenant ID to test another tenant")
 query_tenant(2, "Home tenant", home_tenant, identity_token)
 if target_tenant != home_tenant:
     query_tenant(3, "Target tenant", target_tenant, identity_token)
+else:
+    print("3. Target tenant matches the home tenant; set TARGET_TENANT_ID or pass a tenant ID to test another tenant")

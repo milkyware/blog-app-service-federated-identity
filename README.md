@@ -59,7 +59,7 @@ python3 verify.py <tenant-id>
 The script requests a managed identity token for `api://AzureADTokenExchange`,
 exchanges it for a Microsoft Graph token in the home tenant and, when
 `TARGET_TENANT_ID` names another tenant, in that tenant too. Each run prints the
-token's scopes and lists three users. No client secret is created or stored.
+token's scopes and lists the users in the directory. No client secret is created or stored.
 
 ## Consent a second tenant
 
